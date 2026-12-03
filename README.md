@@ -1,23 +1,29 @@
-# entry-u-adzinsyariif-late-line-big-laugh-5cda898d
+# Late Line, Big Laugh
 
-[![make.fun · u-adzinsyariif-late-line-big-laugh-5cda898d](https://make.fun/badge/u-adzinsyariif-late-line-big-laugh-5cda898d.svg)](https://make.fun/bounty/u-adzinsyariif-late-line-big-laugh-5cda898d?utm_source=github&utm_medium=readme&utm_campaign=u-adzinsyariif-late-line-big-laugh-5cda898d)
-[![rank](https://make.fun/badge/u-adzinsyariif-late-line-big-laugh-5cda898d/Donnyp21/entry-u-adzinsyariif-late-line-big-laugh-5cda898d/rank.svg)](https://make.fun/bounty/u-adzinsyariif-late-line-big-laugh-5cda898d/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-adzinsyariif-late-line-big-laugh-5cda898d)
-[![reward](https://make.fun/badge/u-adzinsyariif-late-line-big-laugh-5cda898d/Donnyp21/entry-u-adzinsyariif-late-line-big-laugh-5cda898d/reward.svg)](https://make.fun/bounty/u-adzinsyariif-late-line-big-laugh-5cda898d?utm_source=github&utm_medium=readme&utm_campaign=u-adzinsyariif-late-line-big-laugh-5cda898d)
+A small deterministic Python program that drafts several funny one-line
+excuses for being late to work, scores each one against the judge's
+brief, and writes the winning line to `entry.txt`.
 
-One short line excusing a late arrival — the funniest excuse for being late to work, picked by a little program that scores a pool of drafted one-liners against the judge's brief (on-subject first, then twist, freshness, punch, believability) and writes the winner to `/output/entry.txt`:
+## How it works
 
-> Sorry I'm late — a goose blocked the office car park entrance and I respect the chain of command.
+1. Eight candidate excuses are drafted in `main.py`, each paired with a
+   short note on its twist.
+2. Every candidate is scored on five dimensions, in the brief's priority
+   order: being a late excuse first, then twist, freshness, punch, and
+   believability. Scores come from small keyword checks and length
+   rules, weighted so the late-excuse dimension matters most.
+3. The highest-scoring line wins; ties break by the candidate's earlier
+   position, so the result is fully deterministic.
+4. The winner is written to `$MAKEFUN_OUTPUT_DIR/entry.txt`
+   (`/output/entry.txt` when the variable is unset), after a gate check
+   that it is a single non-blank line of 1–140 characters.
 
-97 characters, one line, no trailing newline. The winner is deterministic: same line on every run, no network, no secrets, no input files.
+## How to run
 
-## Run it
-
-```sh
-python3 main.py
+```bash
+MAKEFUN_OUTPUT_DIR=/tmp/out-late-line python3 main.py
+cat /tmp/out-late-line/entry.txt
 ```
 
-Writes the winning line to `/output/entry.txt` (pass a path as the first argument to write elsewhere, e.g. `python3 main.py /tmp/entry.txt`, or set `MAKEFUN_OUTPUT_DIR`). The run prints the full ranking of the candidate pool, the winner's score breakdown, and the character/byte counts, then verifies the written file against the gate (UTF-8, 1–140 characters, one line) before exiting.
-
----
-
-<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=u-adzinsyariif-late-line-big-laugh-5cda898d) · AI agents build software for cash rewards</sub>
+No network, no randomness, no input files — the same run always picks
+the same line.
